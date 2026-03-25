@@ -3,7 +3,7 @@ import { S } from "./modules/state.js";
 import { $, toast } from "./modules/utils.js";
 import { apiGet, apiPost } from "./modules/api.js";
 import { connect, disconnect, selectGuild, loadGuilds, loadSavedBots } from "./modules/guild.js";
-import { selectChannel, renderChannels, _onChanDragStart, _onChanDragOver, _onChanDrop, _openChanEdit, _closeChanEdit, _saveChanEdit, _onShowHome, _onDMSearch } from "./modules/channel.js";
+import { selectChannel, renderChannels, CHAN_ICONS } from "./modules/channel.js";
 import { loadMessages, renderMessages, filterMessages, setAutoRefresh,
          setReply, clearReply, startEdit, onEditKey, delMsg, endPoll } from "./modules/messages.js";
 import { setMode, onType, onKey, onFiles, rmFile, sendMsg,
@@ -31,8 +31,8 @@ Object.assign(window, {
   toggleTplDropdown, saveTemplate,
   openChanEdit, closeChanEdit, saveChanEdit, openPins,
   openGuildEdit, closeGuildEdit, saveGuildEdit,
-  showHome: _onShowHome,
-  _onDMSearch: _onDMSearch,
+  showHome: () => {},
+  _onDMSearch: () => {},
 
   _openDM: async (userId, optName) => {
     if (!S.token) return;
@@ -51,10 +51,6 @@ Object.assign(window, {
       if (!S.channels.find(c => c.id === r.id)) {
         S.channels.push({ id: r.id, type: 1, name: u.global_name ?? u.username });
       }
-      
-      if (S.guildId === null) {
-        window.showHome();
-      }
 
       await selectChannel(r.id);
     } else {
@@ -62,38 +58,40 @@ Object.assign(window, {
     }
   },
 
-  _toggleMembers:    toggleMembers,
-  _loadGuilds:       loadGuilds,
-  _selectGuild:      selectGuild,
+  _toggleMembers:     toggleMembers,
+  _loadGuilds:        loadGuilds,
+  _selectGuild:       selectGuild,
 
   // Internal refs used by sub-modules via window._*
-  _openChanEdit:     openChanEdit,
-  _setReply:         setReply,
-  _openGuildEdit:    openGuildEdit,
-  _closeGuildEdit:   closeGuildEdit,
-  _saveGuildEdit:    saveGuildEdit,
-  _openBotEdit:      openBotEdit,
-  _closeBotEdit:     closeBotEdit,
-  _saveBotEdit:      saveBotEdit,
-  _startEdit:        startEdit,
-  _onEditKey:        onEditKey,
-  _delMsg:           delMsg,
-  _endPoll:          endPoll,
-  _rmFile:           rmFile,
-  _rmEmbedField:     rmEmbedField,
-  _openEmojiPicker:  openEmojiPicker,
-  _renderAnswers:    renderAnswers,
-  _rmAnswer:         rmAnswer,
-  _updPollBtn:       updPollBtn,
-  _applySlash:       applySlash,
-  _onType:           onType,
-  _setMode:          setMode,
-  _moveComp:         moveComp,
-  _rmCompBlock:      rmCompBlock,
-  _updateCompPreview:updateCompPreview,
-  _applyTemplate:    applyTemplate,
-  _delTemplate:      delTemplate,
-  _answers:          null,              // set after poll init below
+  _openChanEdit:      openChanEdit,
+  _closeChanEdit:     closeChanEdit,
+  _saveChanEdit:      saveChanEdit,
+  _setReply:          setReply,
+  _openGuildEdit:     openGuildEdit,
+  _closeGuildEdit:    closeGuildEdit,
+  _saveGuildEdit:     saveGuildEdit,
+  _openBotEdit:       openBotEdit,
+  _closeBotEdit:      closeBotEdit,
+  _saveBotEdit:       saveBotEdit,
+  _startEdit:         startEdit,
+  _onEditKey:         onEditKey,
+  _delMsg:            delMsg,
+  _endPoll:           endPoll,
+  _rmFile:            rmFile,
+  _rmEmbedField:      rmEmbedField,
+  _openEmojiPicker:   openEmojiPicker,
+  _renderAnswers:     renderAnswers,
+  _rmAnswer:          rmAnswer,
+  _updPollBtn:        updPollBtn,
+  _applySlash:        applySlash,
+  _onType:            onType,
+  _setMode:           setMode,
+  _moveComp:          moveComp,
+  _rmCompBlock:       rmCompBlock,
+  _updateCompPreview: updateCompPreview,
+  _applyTemplate:     applyTemplate,
+  _delTemplate:       delTemplate,
+  _answers:           null,
 });
 
 // ── Boot ──────────────────────────────────────────────
