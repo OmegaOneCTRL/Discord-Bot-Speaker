@@ -1,4 +1,4 @@
-# 🐰 DiscordBotSpeaker Web — v2.1.0
+# 🐰 DiscordBotSpeaker Web — v2.1.1
 
 Interface web locale pour parler dans Discord via ton bot.
 
